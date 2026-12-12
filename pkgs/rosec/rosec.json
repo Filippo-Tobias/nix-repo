@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0",
-  "url": "https://github.com/jmylchreest/rosec/releases/download/v0.2.0/rosec-0.2.0-x86_64-unknown-linux-gnu.tar.gz",
-  "hash": "0nj4jz8s9c9aad9zcykkabgjih70wg4mbba5gsnhpkkxhis94gs3",
-  "wasm_url": "https://github.com/jmylchreest/rosec/releases/download/v0.2.0/rosec-provider-bitwarden-pm-0.2.0.wasm.tar.gz",
-  "wasm_hash": "0r9qv7dphk6mdhszaha8lwyy8lzaak02q6d50j1167ljswl7qfy4"
+  "version": "0.2.2",
+  "url": "https://github.com/jmylchreest/rosec/releases/download/v0.2.2/rosec-0.2.2-x86_64-unknown-linux-gnu.tar.gz",
+  "hash": "1cx802njpsbzx826p16nvqzsmpglham9qvv19094b45p80ycmx7w",
+  "wasm_url": "https://github.com/jmylchreest/rosec/releases/download/v0.2.2/rosec-provider-bitwarden-pm-0.2.2.wasm.tar.gz",
+  "wasm_hash": "032md7c46q3m6kl1fjk477zksm4fjr4yawswhiw0gpaijfgdcbd7"
 }
