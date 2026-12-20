@@ -1,6 +1,6 @@
 {
   "pname": "wlr-shot",
-  "version": "1.12.1",
-  "hash": "sha256-vgAzylnP3Syms8aA9YYk1BApNNCJ4AMayd5kYzah3FU=",
-  "url": "https://github.com/sjourdois/wlr-utils/releases/download/v1.12.1/wlr-utils-x86_64-unknown-linux-gnu.tar.xz"
+  "version": "1.12.2",
+  "hash": "sha256-zSADq+ext6Zqy+Q8XqijxIzfIjJKE7z+2jvgECm0fXA=",
+  "url": "https://github.com/sjourdois/wlr-utils/releases/download/v1.12.2/wlr-utils-x86_64-unknown-linux-gnu.tar.xz"
 }
