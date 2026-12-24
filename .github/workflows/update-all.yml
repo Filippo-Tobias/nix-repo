@@ -29,6 +29,8 @@ jobs:
           chmod +x pkgs/*/update.sh
 
       - name: Run Update Scripts in Parallel
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           parallel --line-buffer -j 10 'echo "Updating {//}..." && cd {//} && ./update.sh' ::: pkgs/*/update.sh
 

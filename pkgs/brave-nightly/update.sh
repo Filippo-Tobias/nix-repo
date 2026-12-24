@@ -1,10 +1,24 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 echo "Fetching latest Linux Nightly release from Brave's GitHub releases..."
 
-RELEASE=$(curl -s "https://api.github.com/repos/brave/brave-browser/releases?per_page=100" | jq -r '[.[] | select(any(.assets[]; .name | test("^brave-browser-nightly_.*_amd64\\.deb$")))] | .[0]')
+API_URL="https://api.github.com/repos/brave/brave-browser/releases?per_page=100"
+CURL_ARGS=(-fsS)
 
-if [ -z "$RELEASE" ] || [ "$RELEASE" = "null" ]; then
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  CURL_ARGS+=(-H "$(printf 'Authorization: %s %s' 'Bearer' "$GITHUB_TOKEN")")
+fi
+
+if ! RELEASES=$(curl "${CURL_ARGS[@]}" "$API_URL"); then
+  echo "Error: Could not fetch Brave release metadata." >&2
+  exit 1
+fi
+
+RELEASE=$(echo "$RELEASES" | jq -r 'if type == "array" then [ .[] | select(any(.assets[]?; .name | test("^brave-browser-nightly_.*_amd64\\.deb$"))) ][0] // empty else empty end')
+
+if [ -z "$RELEASE" ]; then
   echo "Error: Could not fetch the latest Brave Nightly release."
   exit 1
 fi
